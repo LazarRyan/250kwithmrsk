@@ -278,6 +278,7 @@ button { font: inherit; color: inherit; }
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   font-size: 0.8rem; font-weight: 600; letter-spacing: 0.03em;
 }
+.chip--link { color: inherit; text-decoration: none; }
 .chip__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 0 0 rgba(255, 139, 61, 0.7); }
 @media (prefers-reduced-motion: no-preference) { .chip__dot { animation: pulse 2.2s infinite; } }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255, 139, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 139, 61, 0); } }
@@ -712,6 +713,9 @@ button { font: inherit; color: inherit; }
 .clock__live { display: none; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--sun); }
 .clock.is-live .clock__digits { display: none; }
 .clock.is-live .clock__live { display: block; }
+.clock__track { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.clock__hint { font-size: 0.88rem; color: var(--fg-2); }
+.clock__hint b { color: var(--fg); font-weight: 600; }
 .clock__when { display: flex; flex-direction: column; gap: 4px; margin-top: auto; }
 .clock__when strong { font-family: var(--f-display); font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; }
 .clock__when > span { display: flex; flex-direction: column; gap: 2px; color: var(--fg-2); font-size: 0.95rem; }
@@ -750,6 +754,10 @@ button { font: inherit; color: inherit; }
 .tracker__stats dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
 .tracker__stats dd { margin: 8px 0 0; font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .tracker__stats .tracker__sub { margin-top: 2px; font-family: var(--f-body); font-size: 0.85rem; font-weight: 500; color: var(--fg-2); }
+.tracker__hint { max-width: 62ch; color: var(--fg-2); }
+.tracker__hint b { color: var(--fg); font-weight: 600; }
+.tracker__frame { height: clamp(520px, 78vh, 760px); overflow: hidden; border-radius: 18px; background: #328cbe; box-shadow: inset 0 0 0 1px var(--line); }
+.tracker__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .tracker__links { display: flex; flex-wrap: wrap; gap: 10px; }
 .tracker__updated { font-size: 0.8rem; color: var(--fg-2); }
 

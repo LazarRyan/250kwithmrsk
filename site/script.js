@@ -287,7 +287,11 @@
       if (hideAfter && diff < -hideAfter) { el.hidden = true; return; }
       const liveFor = Number(el.dataset.liveFor || 0) * 1000;
       el.classList.toggle('is-live', diff <= 0);
-      if (diff <= -liveFor) $('.clock__live', el).textContent = 'This race has finished.';
+      if (diff <= -liveFor) {
+        $('.clock__live', el).textContent = 'This race has finished.';
+        const link = $('[data-finished-label]', el);
+        if (link) link.firstChild.textContent = `${link.dataset.finishedLabel} `;
+      }
       const t = Math.max(0, diff);
       $('[data-unit="d"]', el).textContent = Math.floor(t / 864e5);
       $('[data-unit="h"]', el).textContent = pad2(Math.floor(t / 36e5) % 24);
@@ -298,6 +302,42 @@
   showLocalTimes();
   renderClocks();
   setInterval(renderClocks, 1000);
+
+  // ---------- Honolulu Marathon: embedded official tracker (RTRT) ----------
+  // The panel, its hero chip and its in-page links show until data-show-until. The hero chip
+  // replaces the Sahara chip only from now until 12 hours after the start.
+  const hnl = $('[data-hnl-live]');
+  if (hnl) {
+    const rtrt = 'https://track.rtrt.me/e/SS-HM-2026';
+    const start = Date.parse(hnl.dataset.start);
+    const until = Date.parse(hnl.dataset.showUntil);
+    const chip = $('[data-hnl-chip]');
+    const status = $('[data-hnl-status]', hnl);
+    const frame = $('[data-hnl-frame]', hnl);
+    const page = hnl.dataset.rtrtPage;
+    if (frame && page && page !== 'tracker/list') frame.src = `${rtrt}#/${page.replace(/^#?\/?/, '')}`;
+    const update = () => {
+      const now = Date.now();
+      const on = now < until;
+      hnl.hidden = !on;
+      if (chip) {
+        const chipOn = now < start + 12 * 36e5;
+        chip.hidden = !chipOn;
+        chip.nextElementSibling.hidden = chipOn;
+      }
+      if (!on) {
+        $$('a[href="#honolulu-live"]').forEach((a) => { a.href = rtrt; a.target = '_blank'; a.rel = 'noopener'; });
+        return;
+      }
+      const since = now - start;
+      const [state, text] = since < 0 ? ['idle', 'Starts 5:00 AM in Honolulu']
+        : since < 12 * 36e5 ? ['live', 'Race underway'] : ['finished', 'Results are in'];
+      status.dataset.state = state;
+      status.textContent = text;
+    };
+    update();
+    setInterval(update, 30000);
+  }
 
   // ---------- Live tracking (LiveTrail, the official race tracker) ----------
   // Before the race, or until data-bib is set, the panel stays in its "race week" state.

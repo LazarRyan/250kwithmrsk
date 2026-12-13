@@ -88,6 +88,7 @@
       <svg class="hero__dune hero__dune--front" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0,342 C300,314 600,308 880,332 C1130,354 1300,328 1440,324 V400 H0Z"/></svg>
 
       <div class="hero__top">
+        <a class="chip chip--link" href="#honolulu-live" data-hnl-chip hidden><span class="chip__dot" aria-hidden="true"></span>Honolulu Marathon · Follow Jonyull live</a>
         <p class="chip"><span class="chip__dot" aria-hidden="true"></span>Marathon des Sables · <span data-countdown-to="2027-04-04T07:00:00+01:00" data-countdown-race="mds" data-countdown-format="days">April 2027</span></p>
         <p class="hero__lede">Running 250 kilometers across the Sahara in memory of my mom, and for the people who are still fighting.</p>
         <div class="hero__actions">
@@ -326,6 +327,7 @@
                 <strong>Honolulu Marathon</strong>
                 <span>Back on the start line again.</span>
                 <em class="countdown" data-countdown="2026-12-13" hidden></em>
+                <a class="note__link" href="#honolulu-live">Follow bib 9973 live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </li>
               <li>
                 <time datetime="2027-04">April 2027</time>
@@ -402,8 +404,8 @@
             <p class="clock__live">Race underway. Follow along below.</p>
             <p class="clock__when"><strong>Stage 1 · Sunday, April 4, 2027</strong><span><span data-clock-note>7:00 AM Sahara time (estimated)</span><span data-clock-local></span></span></p>
           </article>
-          <article class="clock" data-countdown-to="2026-12-13T05:00:00-10:00" data-zone="Pacific/Honolulu" data-live-for="43200" data-hide-after="86400" data-reveal style="--d:100ms">
-            <p class="clock__eyebrow">Up next · Honolulu Marathon</p>
+          <article class="clock" data-countdown-to="2026-12-13T05:00:00-10:00" data-zone="Pacific/Honolulu" data-live-for="43200" data-hide-after="259200" data-reveal style="--d:100ms">
+            <p class="clock__eyebrow">Honolulu Marathon · Bib 9973</p>
             <div class="clock__digits" aria-hidden="true">
             <div><b data-unit="d">62</b><span>days</span></div>
             <div><b data-unit="h">00</b><span>hours</span></div>
@@ -411,9 +413,33 @@
             <div><b data-unit="s">00</b><span>sec</span></div>
           </div>
             <p class="clock__live">Race day in Honolulu.</p>
+            <div class="clock__track">
+              <a class="btn btn--sun btn--sm" href="#honolulu-live" data-finished-label="See his results">Follow Jonyull live <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+              <p class="clock__hint">Live map and timing splits for bib <b>9973</b>, right here on this page.</p>
+            </div>
             <p class="clock__when"><strong>Sunday, December 13, 2026</strong><span><span>5:00 AM in Honolulu</span><span data-clock-local></span></span></p>
           </article>
         </div>
+
+        <!-- Honolulu Marathon: the official RTRT tracker, embedded. Shown until data-show-until.
+             Once we have Jonyull's RTRT runner page, put its path (the part after #/) in data-rtrt-page
+             so the tracker opens straight on him instead of on the search screen. -->
+        <article class="tracker tracker--embed" id="honolulu-live" data-hnl-live data-start="2026-12-13T05:00:00-10:00" data-show-until="2026-12-16T05:00:00-10:00" data-rtrt-page="tracker/list" hidden>
+          <div class="tracker__head">
+            <div>
+              <p class="tile__label">Live tracking · Honolulu Marathon</p>
+              <h3 class="tracker__title">Follow Jonyull, bib 9973</h3>
+            </div>
+            <span class="tracker__status" data-hnl-status data-state="idle">Starts 5:00 AM in Honolulu</span>
+          </div>
+          <p class="tracker__hint">This is the official race tracker. Search <b>9973</b> (or <b>Jonyull</b>) below, then tap his name to see where he is on the course, his splits and his pace.</p>
+          <div class="tracker__frame">
+            <iframe data-hnl-frame src="https://track.rtrt.me/e/SS-HM-2026#/tracker/list" title="Official Honolulu Marathon live tracker" loading="lazy" allow="fullscreen; web-share; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="tracker__links">
+            <a class="btn btn--glass btn--sm" href="https://track.rtrt.me/e/SS-HM-2026" target="_blank" rel="noopener">Open full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
+        </article>
 
         <!-- Live tracking: set data-bib once Jonyull's race number is assigned. -->
         <article class="tracker" data-tracker data-tenant="marathondessables_2027" data-race="mds" data-year="2027" data-bib="" data-reveal>

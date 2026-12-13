@@ -35,7 +35,8 @@ The old link, `ryanlazar.dev/250k`, permanently redirects here. The redirect is 
 
 - **Countdowns** (section 05 and the hero badge) tick to:
   - **Marathon des Sables Stage 1:** Sunday, April 4, 2027 at 7:00 AM Sahara time. The time is an estimate taken from 2026's Stage 1 start. In the final 60 days, the page asks LiveTrail for the official 2027 start, and once that's published it switches over automatically.
-  - **Honolulu Marathon:** Sunday, December 13, 2026 at 5:00 AM HST. This card hides itself a day after the race.
+  - **Honolulu Marathon:** Sunday, December 13, 2026 at 5:00 AM HST. Jonyull is bib **9973**. The card's button scrolls to the embedded tracker, switches to "See his results" 12 hours after the start, and the card hides itself three days after the race.
+- **Honolulu live tracker:** section 05 embeds the official RTRT tracker (`track.rtrt.me/e/SS-HM-2026`) in a panel that shows until December 16, 5:00 AM HST. A hero chip links to it from now until 12 hours after the start. To open the tracker straight on Jonyull instead of the search screen, set `data-rtrt-page` on `#honolulu-live` to the part of his RTRT runner URL after `#/`.
 - **Live tracking** reads LiveTrail, the official MdS tracker. **When Jonyull gets his race number,** set it on the tracker in `index.html`, for example `data-bib="1234"`, then deploy. That's the only change race week needs.
   - From then on, the panel shows his kilometer, a stage-by-stage progress bar, last checkpoint, race time and overall rank. It refreshes every minute and links to his page on LiveTrail and the GPS map.
   - Until the 2027 event goes live on LiveTrail, the panel stays in its "race week" state, even with a bib set.
